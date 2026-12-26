@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>House Simulator</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <header id="toolbar" class="editor-only">
+      <button id="walk" class="primary">Walk inside</button>
+      <span class="divider"></span>
+      <button data-mode="translate">Move (1)</button>
+      <button data-mode="scale">Resize (2)</button>
+      <button data-mode="rotate">Rotate (3)</button>
+      <span class="divider"></span>
+      <button id="undo">Undo</button>
+      <button id="redo">Redo</button>
+      <button id="topView">Top view</button>
+      <label><input id="snap" type="checkbox" checked /> Snap to grid</label>
+      <span class="divider"></span>
+      <label>House <select id="design"></select></label>
+      <button id="add">+ Add house</button>
+      <button id="duplicate" title="Make a copy of this house">Duplicate</button>
+      <button id="rename">Rename</button>
+      <button id="remove">Delete</button>
+      <span class="divider"></span>
+      <button id="export">Export</button>
+      <button id="open">Import</button>
+      <button id="clear">Clear all</button>
+      <input id="file" type="file" accept=".json,application/json" hidden />
+    </header>
+
+    <dialog id="addDialog">
+      <form method="dialog">
+        <h2>Add a house</h2>
+        <label class="name">Name <input id="houseName" type="text" maxlength="60" autocomplete="off" /></label>
+        <fieldset>
+          <legend>Start with</legend>
+          <label><input type="radio" name="start" value="empty" checked /> Empty land</label>
+          <label><input type="radio" name="start" value="sample" /> Sample house</label>
+          <label><input type="radio" name="start" value="apartment" /> Sky Forest apartment</label>
+          <label><input type="radio" name="start" value="studio" /> Japanese studio (1K)</label>
+        </fieldset>
+        <div class="actions">
+          <button id="create" class="primary" value="create">Create</button>
+          <button value="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <aside id="palette" class="panel editor-only"></aside>
+    <aside id="inspector" class="panel editor-only" hidden></aside>
+    <div id="status" class="editor-only"></div>
+
+    <div id="walkHud" hidden>
+      <button id="exit" class="primary">Back to editor (Esc)</button>
+      <div id="viewSettings">
+        <label>Eye height <input id="eyeHeight" type="range" min="0.8" max="2.2" step="0.05" value="1.6" /> <output id="eyeValue">1.60 m</output></label>
+        <label>Field of view <input id="fov" type="range" min="45" max="100" step="1" value="72" /> <output id="fovValue">72°</output></label>
+      </div>
+      <p>Walk with W A S D or the up and down arrows. Turn with the left and right arrows, or drag with your mouse to look around. Hold Shift to run, and Z to come down if you are in the air.</p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
