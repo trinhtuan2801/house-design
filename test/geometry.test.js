@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createItem } from '../src/catalog.js';
 import { wallsOf, wallPieces, snapToWall, obstaclesOf, move, isBlocked } from '../src/geometry.js';
 import { sampleHouse } from '../src/sample.js';
 import { japaneseStudio } from '../src/studio.js';
+import { CATALOG, createItem } from '../src/catalog.js';
+import { buildItem } from '../src/meshes.js';
 import { skyForestApartment } from '../src/apartment.js';
 
 test('a door cuts a hole with a lintel above it', () => {
@@ -100,4 +101,10 @@ test('the whole Japanese studio is reachable, with no way out except the front d
   }
   const closed = reach(japaneseStudio().filter((item) => !(item.type === 'door' && item.w === 0.92)));
   assert.ok(!closed.has(cell(455, 100)), 'no other way out');
+});
+
+test('every catalog item can be built', () => {
+  for (const type of Object.keys(CATALOG)) {
+    assert.ok(buildItem(createItem(type), []).children.length > 0, type);
+  }
 });

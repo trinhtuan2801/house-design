@@ -9,6 +9,7 @@ import { skyForestApartment } from './apartment.js';
 import { japaneseStudio } from './studio.js';
 import { createWalker } from './walk.js';
 import { createResizer } from './resize.js';
+import { renderThumbnails } from './thumbnails.js';
 
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('#view');
@@ -402,6 +403,7 @@ function rotate90() {
 // Side panels.
 function renderPalette() {
   const palette = $('#palette');
+  const pictures = renderThumbnails();
   palette.innerHTML = '<h2>Add to house</h2>';
   for (const group of new Set(Object.values(CATALOG).map((d) => d.group))) {
     const title = document.createElement('h3');
@@ -411,7 +413,10 @@ function renderPalette() {
     for (const [type, def] of Object.entries(CATALOG)) {
       if (def.group !== group) continue;
       const button = document.createElement('button');
-      button.textContent = def.label;
+      // The button shows a picture of the item. Its name appears when you hover over it.
+      button.title = def.label;
+      button.setAttribute('aria-label', def.label);
+      button.append(Object.assign(new Image(), { src: pictures[type], alt: '' }));
       button.dataset.type = type;
       button.onclick = () => startPlacing(type);
       buttons.append(button);
